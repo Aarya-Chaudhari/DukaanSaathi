@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web \"node server/index.mjs\" \"vite\"",
+    "start": "node server/index.mjs",
     "api": "node server/index.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

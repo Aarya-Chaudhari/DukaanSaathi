@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis } from 'recharts'
+import { fetchApiJson } from './api'
 import './App.css'
 
 type View = 'landing' | 'signin' | 'onboarding' | 'dashboard' | 'customers' | 'dues' | 'transactions' | 'analytics' | 'settings'
@@ -811,9 +812,7 @@ function Dashboard(props:DashboardProps) {
     form.append('customer_names',JSON.stringify(props.customers.map(customer=>customer.name)))
     setVoiceStatus('Transcribing with Gnani Prisma v2.5...')
     try{
-      const result=await fetch('/api/voice/transcribe',{method:'POST',body:form})
-      const body=await result.json() as {transcript?:string;error?:string}
-      if(!result.ok)throw new Error(body.error||`Gnani request failed (${result.status})`)
+      const body=await fetchApiJson<{transcript?:string}>('/api/voice/transcribe',{method:'POST',body:form})
       const recognized=body.transcript?.trim()
       if(!recognized){setVoiceStatus('No speech recognized. Try speaking closer to the microphone.');return}
       setTranscript(recognized)
